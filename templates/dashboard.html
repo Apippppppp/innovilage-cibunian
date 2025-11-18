@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flood Monitoring System</title>
+    <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🌊 Flood Monitoring System</h1>
+        <h2>INI INNO TEAM</h2>
+        <p>Real-time Monitoring Ketinggian Air Sungai</p>
+      </div>
+
+      <div class="stats-container">
+        <div class="stat-card total">
+          <h3>Total Sensor</h3>
+          <div class="stat-number" id="totalSensors">0</div>
+          <p>Sensor Aktif</p>
+        </div>
+        <div class="stat-card normal">
+          <h3>Status Normal</h3>
+          <div class="stat-number" id="normalCount">0</div>
+          <p>Lokasi Aman</p>
+        </div>
+        <div class="stat-card waspada">
+          <h3>Status Waspada</h3>
+          <div class="stat-number" id="waspadaCount">0</div>
+          <p>Perlu Waspada</p>
+        </div>
+        <div class="stat-card siaga">
+          <h3>Status Siaga</h3>
+          <div class="stat-number" id="siagaCount">0</div>
+          <p>Siaga Evakuasi</p>
+        </div>
+        <div class="stat-card bahaya">
+          <h3>Status Bahaya</h3>
+          <div class="stat-number" id="bahayaCount">0</div>
+          <p>Evakuasi Diperlukan</p>
+        </div>
+      </div>
+
+      <div class="sensors-grid" id="sensorsGrid"></div>
+
+      <div class="alert-panel">
+        <h3>🚨 Alert Terkini</h3>
+        <div id="alertsContainer"></div>
+      </div>
+
+      <div class="chart-container">
+        <canvas id="waterLevelChart"></canvas>
+      </div>
+
+      <div class="last-update">
+        <p id="lastUpdate">Memuat data...</p>
+      </div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+  </body>
+</html>
